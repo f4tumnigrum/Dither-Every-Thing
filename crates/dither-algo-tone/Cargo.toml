@@ -1,0 +1,29 @@
+[package]
+name = "dither-algo-tone"
+description = "L1: tone and colour adjustments, 3D LUTs and histogram-based contrast"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = ["parallel"]
+parallel = ["dither-base/parallel"]
+
+[dependencies]
+dither-base.workspace = true
+dither-color.workspace = true
+libm.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+proptest.workspace = true
+
+[[bench]]
+name = "tone"
+harness = false
+
+[lints]
+workspace = true

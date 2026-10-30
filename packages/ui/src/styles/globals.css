@@ -1,0 +1,588 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-scheme="light"]), :root:not([data-scheme="light"]) *) {
+      @slot;
+    }
+  }
+  &:where([data-scheme="dark"], [data-scheme="dark"] *) {
+    @slot;
+  }
+}
+@source "../**/*.{ts,tsx}";
+
+@theme inline {
+  --font-sans: var(--font-ui);
+  --font-reading: var(--font-content);
+  --font-mono: var(--font-code);
+  --font-heading: var(--font-ui);
+  --text-xs: var(--type-ui-caption-size);
+  --text-xs--line-height: var(--type-ui-caption-line-height);
+  --text-sm: var(--type-ui-body-size);
+  --text-sm--line-height: var(--type-ui-body-line-height);
+  --text-base: var(--type-ui-title-size);
+  --text-base--line-height: var(--type-ui-title-line-height);
+  --text-ui-nano: var(--type-ui-nano-size);
+  --text-ui-nano--line-height: var(--type-ui-nano-line-height);
+  --text-ui-nano--font-weight: var(--type-ui-nano-weight);
+  --text-ui-micro: var(--type-ui-micro-size);
+  --text-ui-micro--line-height: var(--type-ui-micro-line-height);
+  --text-ui-micro--font-weight: var(--type-ui-micro-weight);
+  --text-ui-caption: var(--type-ui-caption-size);
+  --text-ui-caption--line-height: var(--type-ui-caption-line-height);
+  --text-ui-caption--font-weight: var(--type-ui-caption-weight);
+  --text-ui-label: var(--type-ui-label-size);
+  --text-ui-label--line-height: var(--type-ui-label-line-height);
+  --text-ui-label--font-weight: var(--type-ui-label-weight);
+  --text-ui-body: var(--type-ui-body-size);
+  --text-ui-body--line-height: var(--type-ui-body-line-height);
+  --text-ui-body--font-weight: var(--type-ui-body-weight);
+  --text-ui-title: var(--type-ui-title-size);
+  --text-ui-title--line-height: var(--type-ui-title-line-height);
+  --text-ui-title--font-weight: var(--type-ui-title-weight);
+  --text-content-small: var(--type-content-small-size);
+  --text-content-small--line-height: var(--type-content-small-line-height);
+  --text-content-small--font-weight: var(--type-content-small-weight);
+  --text-content-body: var(--type-content-body-size);
+  --text-content-body--line-height: var(--type-content-body-line-height);
+  --text-content-body--font-weight: var(--type-content-body-weight);
+  --text-heading-small: var(--type-heading-small-size);
+  --text-heading-small--line-height: var(--type-heading-small-line-height);
+  --text-heading-small--font-weight: var(--type-heading-small-weight);
+  --text-heading: var(--type-heading-size);
+  --text-heading--line-height: var(--type-heading-line-height);
+  --text-heading--font-weight: var(--type-heading-weight);
+  --text-code: var(--type-code-size);
+  --text-code--line-height: var(--type-code-line-height);
+  --text-code--font-weight: var(--type-code-weight);
+  --text-kbd: var(--type-kbd-size);
+  --text-kbd--line-height: var(--type-kbd-line-height);
+  --text-kbd--font-weight: var(--type-kbd-weight);
+  --color-highlight: var(--highlight);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --shadow-2xs: var(--theme-shadow-2xs);
+  --shadow-xs: var(--theme-shadow-xs);
+  --shadow-sm: var(--theme-shadow-sm);
+  --shadow: var(--theme-shadow);
+  --shadow-md: var(--theme-shadow-md);
+  --shadow-lg: var(--theme-shadow-lg);
+  --shadow-xl: var(--theme-shadow-xl);
+  --shadow-2xl: var(--theme-shadow-2xl);
+}
+
+/* Stage colors are read by the canvas, so they are registered as colors and computed to values it parses. */
+@property --stage-ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1a1a1a;
+}
+@property --stage-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #6b6b6b;
+}
+@property --stage-faint {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #e5e5e5;
+}
+@property --stage-edge {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #d4d4d4;
+}
+@property --stage-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2563eb;
+}
+@property --stage-card {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+@property --stage-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fafafa;
+}
+/* The artwork's colors ease in, so a new palette washes over the interface rather than snapping. */
+@property --art-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --art-wash {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+:root {
+  color-scheme: light dark;
+  --radius: 0.625rem;
+  --background: var(--theme-background);
+  --foreground: var(--theme-foreground);
+  --card: color-mix(in oklab, var(--theme-card) var(--panel-alpha), transparent);
+  --card-foreground: var(--theme-card-foreground);
+  --popover: color-mix(in oklab, var(--theme-popover) var(--menu-alpha), transparent);
+  --popover-foreground: var(--theme-popover-foreground);
+  --primary: var(--theme-primary);
+  --primary-foreground: var(--theme-primary-foreground);
+  --secondary: var(--theme-secondary);
+  --secondary-foreground: var(--theme-secondary-foreground);
+  --muted: var(--theme-muted);
+  --muted-foreground: var(--theme-muted-foreground);
+  --accent: var(--theme-accent);
+  --accent-foreground: var(--theme-accent-foreground);
+  --destructive: var(--theme-destructive);
+  --destructive-foreground: var(--theme-destructive-foreground);
+  --border: var(--theme-border);
+  --input: var(--theme-input);
+  --ring: var(--theme-ring);
+  --highlight: var(--theme-primary);
+  --selection: var(--theme-primary);
+  --chart-1: var(--theme-chart-1);
+  --chart-2: var(--theme-chart-2);
+  --chart-3: var(--theme-chart-3);
+  --chart-4: var(--theme-chart-4);
+  --chart-5: var(--theme-chart-5);
+  --sidebar: var(--theme-sidebar);
+  --sidebar-foreground: var(--theme-sidebar-foreground);
+  --sidebar-primary: var(--theme-sidebar-primary);
+  --sidebar-primary-foreground: var(--theme-sidebar-primary-foreground);
+  --sidebar-accent: var(--theme-sidebar-accent);
+  --sidebar-accent-foreground: var(--theme-sidebar-accent-foreground);
+  --sidebar-border: var(--theme-sidebar-border);
+  --sidebar-ring: var(--theme-sidebar-ring);
+  --tracking-normal: var(--theme-tracking, 0em);
+  --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+  --tracking-tight: calc(var(--tracking-normal) - 0.025em);
+  --tracking-wide: calc(var(--tracking-normal) + 0.025em);
+  --tracking-wider: calc(var(--tracking-normal) + 0.05em);
+  --tracking-widest: calc(var(--tracking-normal) + 0.1em);
+  --theme-shadow-2xs: var(--theme-light-shadow-2xs);
+  --theme-shadow-xs: var(--theme-light-shadow-xs);
+  --theme-shadow-sm: var(--theme-light-shadow-sm);
+  --theme-shadow: var(--theme-light-shadow);
+  --theme-shadow-md: var(--theme-light-shadow-md);
+  --theme-shadow-lg: var(--theme-light-shadow-lg);
+  --theme-shadow-xl: var(--theme-light-shadow-xl);
+  --theme-shadow-2xl: var(--theme-light-shadow-2xl);
+  --row: 2rem;
+  --control-row: 2.75rem;
+  --choice-row: 3.25rem;
+  --chrome-alpha: var(--level-sidebar, 0%);
+  --canvas-alpha: var(--level-content, 100%);
+  --panel-alpha: var(--level-panels, 100%);
+  --menu-alpha: var(--level-menus, 100%);
+  --glass-filter: var(--level-glass, none);
+  --menu-filter: var(--level-menu-glass, none);
+  --chrome: color-mix(in oklab, var(--sidebar) var(--chrome-alpha), transparent);
+  --canvas: color-mix(in oklab, var(--background) var(--canvas-alpha), transparent);
+  --drawer: color-mix(in oklab, var(--sidebar) var(--menu-alpha), transparent);
+  --row-hover: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --row-selected: color-mix(in oklab, var(--foreground) 7%, transparent);
+  --control: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --control-hover: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --section: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--foreground) 2.5%, var(--background)) var(--panel-alpha),
+    transparent
+  );
+  --section-edge: color-mix(in oklab, var(--foreground) 6%, transparent);
+  --stage-ink: var(--foreground);
+  --stage-muted: var(--muted-foreground);
+  --stage-faint: color-mix(in oklab, var(--foreground) 9%, var(--background));
+  --stage-edge: color-mix(in oklab, var(--foreground) 22%, var(--background));
+  --stage-accent: var(--highlight);
+  --stage-card: color-mix(in oklab, var(--foreground) 4%, var(--background));
+  --stage-bg: var(--background);
+  --stage-mono: var(--font-code);
+  /* A 4×4 Bayer cell at a quarter, the grain dithered surfaces are made of. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect width='1' height='1'/%3E%3Crect x='2' y='2' width='1' height='1'/%3E%3C/svg%3E");
+  --glass: color-mix(in oklab, var(--theme-popover) 84%, transparent);
+  --titlebar-inset-left: env(titlebar-area-x, 0px);
+  --titlebar-inset-right: calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw));
+  --titlebar-height: max(env(titlebar-area-height, 0px), 38px);
+}
+
+:root[data-scheme="light"] {
+  color-scheme: light;
+}
+
+:root[data-accent="system"] {
+  --ring: var(--accent-system, var(--theme-ring));
+  --highlight: var(--accent-system, var(--foreground));
+  --selection: var(--accent-system, Highlight);
+}
+
+:root {
+  --art-accent: light-dark(var(--art-accent-light, transparent), var(--art-accent-dark, transparent));
+  --art-wash: light-dark(var(--art-wash-light, transparent), var(--art-wash-dark, transparent));
+  transition:
+    --art-accent 700ms ease,
+    --art-wash 900ms ease;
+}
+
+/* The work's palette lends the interface its accent, and with "full" a wash over the surfaces.
+   High contrast and forced colors keep the theme's own. */
+@media not ((prefers-contrast: more) or (forced-colors: active)) {
+  :root[data-art-accent] {
+    --highlight: var(--art-accent);
+    --ring: var(--art-accent);
+    --selection: var(--art-accent);
+  }
+
+  :root[data-art-wash] {
+    --sidebar: color-mix(in oklab, var(--theme-sidebar) 84%, var(--art-wash));
+    --background: color-mix(in oklab, var(--theme-background) 90%, var(--art-wash));
+  }
+}
+
+:root:lang(zh) {
+  --tracking-normal: max(0em, var(--theme-tracking, 0em));
+  --tracking-tighter: var(--tracking-normal);
+  --tracking-tight: var(--tracking-normal);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-scheme="light"]) {
+    --theme-shadow-2xs: var(--theme-dark-shadow-2xs);
+    --theme-shadow-xs: var(--theme-dark-shadow-xs);
+    --theme-shadow-sm: var(--theme-dark-shadow-sm);
+    --theme-shadow: var(--theme-dark-shadow);
+    --theme-shadow-md: var(--theme-dark-shadow-md);
+    --theme-shadow-lg: var(--theme-dark-shadow-lg);
+    --theme-shadow-xl: var(--theme-dark-shadow-xl);
+    --theme-shadow-2xl: var(--theme-dark-shadow-2xl);
+  }
+}
+
+:root[data-scheme="dark"] {
+  color-scheme: dark;
+  --theme-shadow-2xs: var(--theme-dark-shadow-2xs);
+  --theme-shadow-xs: var(--theme-dark-shadow-xs);
+  --theme-shadow-sm: var(--theme-dark-shadow-sm);
+  --theme-shadow: var(--theme-dark-shadow);
+  --theme-shadow-md: var(--theme-dark-shadow-md);
+  --theme-shadow-lg: var(--theme-dark-shadow-lg);
+  --theme-shadow-xl: var(--theme-dark-shadow-xl);
+  --theme-shadow-2xl: var(--theme-dark-shadow-2xl);
+}
+
+:root[data-density="compact"] {
+  --row: 1.75rem;
+  --control-row: 2.25rem;
+  --choice-row: 2.75rem;
+}
+
+:root[data-active="false"] {
+  --highlight: var(--muted-foreground);
+}
+
+:root[data-wallpaper] {
+  --section-edge: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border: color-mix(in oklab, var(--foreground) 45%, var(--background));
+    --muted-foreground: color-mix(in oklab, var(--foreground) 82%, var(--background));
+    --section-edge: var(--border);
+  }
+}
+
+@media (prefers-contrast: more), (forced-colors: active), (prefers-reduced-transparency: reduce) {
+  :root {
+    --chrome-alpha: 100%;
+    --canvas-alpha: 100%;
+    --panel-alpha: 100%;
+    --menu-alpha: 100%;
+    --glass-filter: none;
+    --menu-filter: none;
+  }
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  .backdrop {
+    display: none;
+  }
+}
+
+html {
+  background-color: var(--sidebar);
+}
+
+html[data-material] {
+  background-color: transparent;
+}
+
+html[data-material][data-os="mac"][data-active="false"]:not([data-inactive]) {
+  background-color: var(--sidebar);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-material] {
+    background-color: var(--sidebar);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0s !important;
+    transition-property: opacity !important;
+  }
+}
+
+@utility drag {
+  app-region: drag;
+  user-select: none;
+}
+
+@utility titlebar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.125rem;
+  height: var(--titlebar-height);
+  padding-inline: 0.5rem;
+}
+
+@utility titlebar-start {
+  padding-left: calc(var(--titlebar-inset-left) + 0.5rem);
+}
+
+@utility titlebar-end {
+  padding-right: calc(var(--titlebar-inset-right) + 0.5rem);
+}
+
+@utility content-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  outline: none;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  border-top-left-radius: var(--radius);
+  background-color: var(--canvas);
+}
+
+@layer components {
+  .drag
+    :where(button, a[href], input, textarea, select, [role="button"], [role="radio"], [role="menuitem"], [tabindex]) {
+    app-region: no-drag;
+  }
+
+  .frame {
+    position: relative;
+    display: grid;
+    height: 100dvh;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    backdrop-filter: var(--glass-filter);
+    transition: grid-template-columns 200ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .frame[data-wide][data-sidebar="open"] main::before {
+    position: absolute;
+    top: var(--titlebar-height);
+    left: 0;
+    width: var(--radius);
+    height: var(--radius);
+    background: radial-gradient(
+      circle at 100% 100%,
+      transparent calc(var(--radius) - 0.5px),
+      var(--chrome) var(--radius)
+    );
+    content: "";
+    pointer-events: none;
+  }
+
+  .layers-desktop {
+    background:
+      radial-gradient(circle at 18% 22%, light-dark(#fbcfe8, #831843) 0, transparent 46%),
+      radial-gradient(circle at 82% 30%, light-dark(#bae6fd, #0c4a6e) 0, transparent 50%),
+      linear-gradient(135deg, light-dark(#c7d2fe, #312e81), light-dark(#fde68a, #78350f));
+  }
+
+  :where(
+    [data-slot="select-content"],
+    [data-slot="dropdown-menu-content"],
+    [data-slot="dropdown-menu-sub-content"],
+    [data-slot="combobox-content"],
+    [data-slot="dialog-content"],
+    [data-slot="alert-dialog-content"]
+  ) {
+    backdrop-filter: var(--menu-filter);
+  }
+
+  .frame[data-sidebar="closed"],
+  .frame:not([data-wide]) {
+    grid-template-columns: 0 minmax(0, 1fr);
+  }
+
+  .frame[data-resizing] {
+    cursor: col-resize;
+    transition: none;
+    user-select: none;
+  }
+
+  .frame[data-sidebar="closed"] .content-card,
+  .frame:not([data-wide]) .content-card {
+    border-left-color: transparent;
+    border-top-left-radius: 0;
+  }
+
+  :root[data-active="false"] .titlebar > * {
+    opacity: 0.5;
+  }
+
+  /* Dithered glass: a translucent panel whose lower edge breaks up into grain. */
+  .glass {
+    isolation: isolate;
+    background-color: var(--glass);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent),
+      var(--theme-shadow-lg);
+    backdrop-filter: blur(14px) saturate(1.1);
+  }
+
+  .glass::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: var(--foreground);
+    content: "";
+    opacity: 0.07;
+    pointer-events: none;
+    mask-image: var(--grain), linear-gradient(to bottom, transparent 55%, black);
+    mask-size:
+      4px 4px,
+      100% 100%;
+    mask-composite: intersect;
+  }
+
+  /* A field of grain behind a drop zone, densest at its foot. */
+  .dither-field::before {
+    position: absolute;
+    inset: 0;
+    background-color: var(--foreground);
+    content: "";
+    opacity: 0.09;
+    pointer-events: none;
+    mask-image: var(--grain), radial-gradient(120% 90% at 50% 120%, black, transparent 70%);
+    mask-size:
+      4px 4px,
+      100% 100%;
+    mask-composite: intersect;
+  }
+
+  .dither-field > * {
+    position: relative;
+  }
+
+  .developing {
+    animation: developing 1.6s steps(4, end) infinite;
+  }
+
+  @keyframes developing {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-contrast: more), (forced-colors: active), (prefers-reduced-transparency: reduce) {
+  .glass {
+    background-color: var(--popover);
+    backdrop-filter: none;
+  }
+
+  .glass::after,
+  .dither-field::before {
+    display: none;
+  }
+}
+
+@layer base {
+  .base-ui-disable-scrollbar {
+    scrollbar-width: none;
+  }
+  .base-ui-disable-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    @apply overflow-hidden font-sans text-ui-body text-foreground antialiased;
+    font-optical-sizing: var(--font-optical-sizing, auto);
+    letter-spacing: var(--tracking-normal);
+  }
+  code,
+  kbd,
+  pre,
+  samp {
+    font-variant-ligatures: var(--font-code-ligatures, none);
+  }
+  ::selection {
+    background-color: color-mix(in oklab, var(--selection) 30%, transparent);
+  }
+}

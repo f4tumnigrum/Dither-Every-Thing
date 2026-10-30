@@ -1,0 +1,19 @@
+---
+source: crates/dither-algo-halftone/tests/golden.rs
+assertion_line: 335
+expression: report
+---
+diffusion+blue-noise/radial/1bit             a8691476bbe6f0b0 mean 0.319→0.319 [11165, 5219]
+diffusion+white-noise/radial/1bit            27155eb51ce300f0 mean 0.319→0.318 [11167, 5217]
+diffusion+edges/radial/1bit                  749af849b5ee7bab mean 0.319→0.318 [11180, 5204]
+custom-kernel/radial/1bit                    68f92119367214c6 mean 0.319→0.318 [11177, 5207]
+channels/rgb-333/bayer-4/hues                3e44e1ba3680aaad [3072, 1029, 206, 1029, 1019, 307, 206, 303, 208, 1029, 1019, 303, 1019, 0, 0, 307, 0, 0, 206, 307, 208, 303, 0, 0, 208, 0, 0]
+channels/cmy-222/floyd-steinberg/hues        69b0ff4bee84a5a3 [0, 674, 685, 1685, 687, 1683, 1670, 5204]
+duotone/ramp/blue-noise                      a4a5e2b661e36788 mean 0.500→0.499 [2427, 3074, 1734, 957]
+pattern/bayer-4/nearest/radial/1bit          c6c0e4b1c8dbfede mean 0.319→0.312 [11278, 5106]
+pattern/bayer-4/floyd-steinberg/radial/1bit  b65d53a63eaebb47 mean 0.319→0.319 [11162, 5222]
+yliluoma-2/blue-noise/hues/pico-8/linear     9cc1fa1dfbb0eafb [4546, 1740, 804, 753, 814, 51, 0, 14, 622, 212, 158, 1232, 1099, 89, 154, 0]
+yliluoma-2/r2/hues/pico-8/linear             46270e724c3644d1 [4557, 1731, 793, 758, 810, 54, 0, 18, 627, 208, 153, 1234, 1089, 102, 154, 0]
+hysteresis/bayer-8/radial/1bit               c8d1b972da24060f mean 0.329→0.317 [11188, 5196]
+hysteresis/floyd-steinberg/radial/1bit       2dac943cc7d1cfb5 mean 0.329→0.327 [11024, 5360]
+stable-diffusion/radial/1bit                 5063f34fb9042142 mean 0.329→0.328 [11016, 5368]

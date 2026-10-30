@@ -1,0 +1,56 @@
+[package]
+name = "dither-engine"
+description = "L3: the engine: sessions around the graph coordinator, assets, expressions, frames and the protocol"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = ["native"]
+parallel = [
+    "dither-algo-filter/parallel",
+    "dither-algo-halftone/parallel",
+    "dither-base/parallel",
+    "dither-graph/parallel",
+    "dither-nodes/parallel",
+]
+# Sessions on their own threads with jobs on a rayon pool. Without it only the pure parts build,
+# as on the Web, where a worker loop drives `Core`.
+native = ["parallel", "dep:rayon"]
+
+[dependencies]
+# Content hashes of assets (CC0-1.0 OR Apache-2.0).
+blake3 = { version = "1.8", default-features = false, features = ["std"] }
+dither-algo-filter.workspace = true
+dither-algo-halftone.workspace = true
+dither-algo-tone.workspace = true
+dither-base.workspace = true
+dither-color.workspace = true
+dither-graph.workspace = true
+dither-io.workspace = true
+dither-nodes.workspace = true
+libm.workspace = true
+rayon = { workspace = true, optional = true }
+# Parameter expressions (MIT OR Apache-2.0), sandboxed: no modules, no clock, no I/O.
+rhai = { version = "1.27", default-features = false, features = [
+    "std",
+    "sync",
+    "no_module",
+    "no_custom_syntax",
+    "no_time",
+    "compact_str",
+] }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+image = { workspace = true, features = ["png"] }
+moxcms = "0.8"
+# Generates packages/protocol/src/generated from the protocol types (MIT).
+ts-rs = { version = "12", features = ["serde-json-impl", "no-serde-warnings"] }
+
+[lints]
+workspace = true

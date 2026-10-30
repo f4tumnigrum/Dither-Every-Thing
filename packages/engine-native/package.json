@@ -1,0 +1,12 @@
+{
+  "name": "@dither/engine-native",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "node tools/build.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

@@ -1,0 +1,25 @@
+[package]
+name = "dither-algo-print"
+description = "L1: halftone screens, CMYK and spot separation, Riso and dot compensation"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = ["parallel"]
+parallel = ["dither-base/parallel", "dither-algo-halftone/parallel"]
+
+[dependencies]
+dither-algo-halftone.workspace = true
+dither-base.workspace = true
+dither-color.workspace = true
+libm.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

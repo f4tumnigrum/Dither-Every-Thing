@@ -1,0 +1,20 @@
+# Build outputs and caches.
+node_modules/
+dist/
+coverage/
+.eslintcache
+*.tsbuildinfo
+
+# Never committed: credentials and local environment files.
+.env
+.env.*
+
+# OS files.
+.DS_Store
+
+# Design notes, kept locally and out of the repository.
+docs/
+
+# Rust build outputs, and the engine binary that packages/engine-native builds from them.
+target/
+packages/engine-native/*.node

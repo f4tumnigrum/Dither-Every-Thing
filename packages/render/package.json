@@ -1,0 +1,15 @@
+{
+  "name": "@dither/render",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./worker": "./src/worker/worker.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p src/worker/tsconfig.json"
+  },
+  "dependencies": {
+    "@dither/protocol": "*"
+  }
+}

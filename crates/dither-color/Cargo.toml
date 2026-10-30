@@ -1,0 +1,24 @@
+[package]
+name = "dither-color"
+description = "L0: transfer curves, OKLab, palettes, palette files and nearest-color search"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+dither-base.workspace = true
+libm.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+proptest.workspace = true
+
+[[bench]]
+name = "nearest"
+harness = false
+
+[lints]
+workspace = true

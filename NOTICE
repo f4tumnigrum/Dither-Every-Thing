@@ -1,0 +1,45 @@
+dither-every-thing
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository contains material from third parties, under their own licenses:
+- Theme presets from tweakcn (https://github.com/jnsahaj/tweakcn at a3b47b3, Apache License 2.0; the
+  full text is in packages/ui/src/shell/tweakcn/LICENSE, which names no copyright holder), in
+  packages/ui/src/shell/tweakcn/presets.ts.
+
+The native engine links the following crate under the Mozilla Public License 2.0, unmodified; its
+source is at https://github.com/bodil/smartstring and https://crates.io/crates/smartstring:
+- smartstring (used by the Rhai expression engine).
+
+Bundled data in crates/dither-algo-text:
+- font8x8 by Daniel Hepper (https://github.com/dhepper/font8x8), after Marcel Sondaar's VGA-derived
+  8×8 font; public domain. In src/font/font8x8.rs.
+- Code page 437 mapping from Unicode's MAPPINGS/VENDORS/MICSFT/PC/CP437.TXT, and a test fixture of
+  Unicode character names from the Unicode Character Database; © Unicode, Inc., Unicode License v3
+  (https://www.unicode.org/license.txt). In src/cp437.rs and tests/unicode_names.
+
+Fonts used only by tests:
+- Space Mono (subset to Latin), © Google / Colophon, SIL Open Font License 1.1; the license is in
+  crates/dither-algo-composite/tests/fonts/OFL.txt.
+
+The sea on the start (packages/ui/src/studio/sea) is adapted from ascii-sharks
+(https://github.com/stackedlol/ascii-sharks), Copyright (c) 2026 drewdi, MIT License; the full text is
+in packages/ui/src/studio/sea/LICENSE.
+
+Bead colour tables (Hama Midi, Perler, Artkal S, Artkal C) from BeadColors
+(https://github.com/maxcleme/beadcolors at f97ff428), Copyright (c) 2020 maxcleme, MIT License, in
+crates/dither-algo-print/data/beadcolors (with the full licence in LICENSE there) and
+crates/dither-color/src/builtin/beads.rs (with the licence in the file header).
+
+Built-in palettes in crates/dither-color/src/builtin:
+- Riso inks from riso-colors (https://github.com/mattdesl/riso-colors at 9080a64), Copyright (c) 2017
+  Matt DesLauriers, MIT License (full text in print.rs).
+- VGA default palette from DEFAULT_PALETTE of the vga crate (https://github.com/rust-osdev/vga at
+  b91c228), MIT or Apache-2.0, in retro.rs.
+- NES 2C02 palette from pally (https://github.com/Gumball2415/pally at 9635e9b), MIT-0, in retro.rs.
+- Process inks converted from the FOGRA39 characterization data (ISO 12647-2), published by FOGRA
+  through the ICC Characterization Data Registry (https://www.color.org/chardata/fogra39.xalter), in
+  print.rs.
+
+Data transcribed in crates/dither-algo-halftone (dot_diffusion.rs, variable.rs): Knuth's dot-diffusion
+class matrix and the Zhou–Fang threshold-modulation keys, as tabulated in libdither
+(https://github.com/robertkist/libdither), Copyright (c) Robert Kist, BSD 2-Clause License.

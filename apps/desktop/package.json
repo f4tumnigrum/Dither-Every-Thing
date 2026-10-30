@@ -1,0 +1,31 @@
+{
+  "name": "@dither/desktop",
+  "productName": "Dither",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "description": "dither desktop",
+  "license": "Apache-2.0",
+  "main": "dist/main/main.cjs",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p src/main/tsconfig.json && tsc -p src/preload/tsconfig.json && tsc -p src/shared/tsconfig.json && tsc -p src/renderer/tsconfig.json && tsc -p src/engine/tsconfig.json",
+    "build": "vite build --mode renderer && vite build --mode main && vite build --mode preload && vite build --mode engine",
+    "build:test": "vite build --mode renderer && vite build --mode main-test && vite build --mode preload && vite build --mode engine",
+    "start": "npm run electron:install && npm run build:engine --prefix ../.. && npm run build:test && electron .",
+    "dev": "npm run electron:install && node tools/dev.ts",
+    "package": "npm run build:engine --prefix ../.. && npm run build && electron-builder --dir -c.mac.identity=-",
+    "check:artifact": "node tools/check-artifact.ts",
+    "test:e2e": "npm run electron:install && npm run build:engine --prefix ../.. && npm run build:test && vitest run --config vitest.e2e.config.ts",
+    "electron:install": "node ../../node_modules/electron/install.js"
+  },
+  "devDependencies": {
+    "@electron/fuses": "2.1.3",
+    "@dither/client": "*",
+    "@dither/engine-native": "*",
+    "@dither/protocol": "*",
+    "@dither/ui": "*",
+    "electron": "44.9.1",
+    "electron-builder": "26.17.0",
+    "playwright-core": "1.64.1"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@dither/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p src/tsconfig.json",
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@dither/client": "*",
+    "@dither/ui": "*"
+  }
+}

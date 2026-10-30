@@ -1,0 +1,27 @@
+[package]
+name = "dither-algo-fx"
+description = "L1: CPU reference implementations of display simulation, and the WGSL shader library"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = ["parallel"]
+parallel = ["dither-base/parallel", "dither-algo-halftone/parallel"]
+
+[dependencies]
+dither-algo-halftone.workspace = true
+dither-base.workspace = true
+dither-color.workspace = true
+libm.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+# Parses and validates the shaders in tests (MIT OR Apache-2.0).
+naga = { version = "30.0.1", default-features = false, features = ["wgsl-in"] }
+proptest.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,38 @@
+appId: dev.dither.desktop
+directories:
+  output: dist/package
+files:
+  - dist/main/**
+  - dist/preload/**
+  - dist/renderer/**
+  - dist/engine/**
+  - package.json
+# The engine binary loads with dlopen, which cannot read from the archive.
+extraResources:
+  - from: ../../packages/engine-native
+    to: engine
+    filter:
+      - "*.node"
+asar: true
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
+mac:
+  target:
+    - dmg
+    - zip
+  category: public.app-category.developer-tools
+  hardenedRuntime: true
+win:
+  target: nsis
+nsis:
+  perMachine: false
+linux:
+  target:
+    - deb
+    - rpm
+  category: Development

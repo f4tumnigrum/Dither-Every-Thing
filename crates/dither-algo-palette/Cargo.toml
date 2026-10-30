@@ -1,0 +1,24 @@
+[package]
+name = "dither-algo-palette"
+description = "L1: palette generation, operations and retro-hardware constraint solving"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = ["parallel"]
+parallel = ["dither-base/parallel"]
+
+[dependencies]
+dither-base.workspace = true
+dither-color.workspace = true
+libm.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

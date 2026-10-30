@@ -1,0 +1,63 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+dither-algo-analysis = { path = "crates/dither-algo-analysis", default-features = false }
+dither-algo-composite = { path = "crates/dither-algo-composite", default-features = false }
+dither-algo-fx = { path = "crates/dither-algo-fx", default-features = false }
+dither-algo-palette = { path = "crates/dither-algo-palette", default-features = false }
+dither-algo-print = { path = "crates/dither-algo-print", default-features = false }
+dither-algo-text = { path = "crates/dither-algo-text", default-features = false }
+dither-algo-vector = { path = "crates/dither-algo-vector", default-features = false }
+dither-algo-filter = { path = "crates/dither-algo-filter", default-features = false }
+dither-algo-halftone = { path = "crates/dither-algo-halftone", default-features = false }
+dither-algo-tone = { path = "crates/dither-algo-tone", default-features = false }
+dither-base = { path = "crates/dither-base", default-features = false }
+dither-color = { path = "crates/dither-color", default-features = false }
+dither-graph = { path = "crates/dither-graph", default-features = false }
+dither-io = { path = "crates/dither-io", default-features = false }
+dither-nodes = { path = "crates/dither-nodes", default-features = false }
+
+anyhow = "1.0.100"
+clap = { version = "4.6", features = ["derive"] }
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
+image = { version = "0.25.9", default-features = false }
+insta = "1.46"
+libm = "0.2"
+napi = { version = "3", default-features = false, features = ["napi8"] }
+napi-build = "2"
+napi-derive = "3"
+png = "0.18"
+proptest = "1.9"
+rayon = "1.11"
+serde = { version = "1.0", features = ["derive", "rc"] }
+serde_json = "1.0"
+thiserror = "2"
+xxhash-rust = { version = "0.8", features = ["xxh3"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+cast_lossless = "warn"
+float_cmp = "warn"
+manual_assert = "warn"
+needless_pass_by_value = "warn"
+semicolon_if_nothing_returned = "warn"
+uninlined_format_args = "warn"
+
+[profile.release]
+debug = "line-tables-only"
+
+[profile.bench]
+debug = "line-tables-only"

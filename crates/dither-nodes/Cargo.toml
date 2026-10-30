@@ -1,0 +1,50 @@
+[package]
+name = "dither-nodes"
+description = "L2: the built-in nodes, which wrap the L1 algorithms for the graph"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = ["parallel"]
+parallel = [
+    "dither-algo-analysis/parallel",
+    "dither-algo-composite/parallel",
+    "dither-algo-fx/parallel",
+    "dither-algo-palette/parallel",
+    "dither-algo-print/parallel",
+    "dither-algo-text/parallel",
+    "dither-algo-vector/parallel",
+    "dither-algo-filter/parallel",
+    "dither-algo-halftone/parallel",
+    "dither-algo-tone/parallel",
+    "dither-base/parallel",
+    "dither-graph/parallel",
+]
+
+[dependencies]
+dither-algo-analysis.workspace = true
+dither-algo-composite.workspace = true
+dither-algo-fx.workspace = true
+dither-algo-palette.workspace = true
+dither-algo-print.workspace = true
+dither-algo-text.workspace = true
+dither-algo-vector.workspace = true
+dither-algo-filter.workspace = true
+dither-algo-halftone.workspace = true
+dither-algo-tone.workspace = true
+dither-base.workspace = true
+dither-color.workspace = true
+dither-graph.workspace = true
+libm.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+insta.workspace = true
+proptest.workspace = true
+xxhash-rust.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,9 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 308efa4e95e2c4f86ef377b9b8bc8e6618c069199014ed4f1a455172109a22fc # shrinks to picks = [0], width = 1, name = "adaptive-mean"
+cc f1319407de8ab4ddf4f29e2e5f11a981b40a47958aaa092f0cbb47659e7f7baa # shrinks to input = Plane { width: 16, height: 33, .. }, name = "adaptive-mean", corner = (0.6106632071121258, 0.7723771447166109, 0.3164627442742909, 0.015665635170309694)
+cc 2cd49bc93b8ec01385223b000c2dc85ff33a8f420c38c27c867633342477c850 # shrinks to picks = [0, 0, 0, 0, 0, 0, 1], width = 4, name = "tpdf"

@@ -1,0 +1,8 @@
+/*
+!/packages/
+!/apps/
+!/eslint.config.js
+!/vitest.config.ts
+!/package.json
+!/.prettierrc.json
+**/dist/

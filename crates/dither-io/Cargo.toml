@@ -1,0 +1,46 @@
+[package]
+name = "dither-io"
+description = "L3: image decoding and encoding, project files, fonts"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = ["native", "svg"]
+# Anything that touches the filesystem or system fonts: atomic saves, the autosave journal, relinking,
+# image sequences on disk, font discovery.
+native = ["fontdb/fs", "fontdb/memmap", "fontdb/fontconfig"]
+# SVG rasterization through resvg.
+svg = ["dep:resvg"]
+# PNG optimisation through oxipng (MIT; it builds libdeflate, MIT, from C).
+oxipng = ["dep:oxipng"]
+
+[dependencies]
+blake3 = "1.8"
+dither-base.workspace = true
+dither-color.workspace = true
+dither-graph.workspace = true
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
+fontdb = { version = "0.24", default-features = false, features = ["std"] }
+gif = { version = "0.14", default-features = false, features = ["std", "color_quant"] }
+image = { workspace = true, features = ["bmp", "exr", "gif", "hdr", "ico", "jpeg", "png", "pnm", "qoi", "tga", "tiff", "webp"] }
+image-webp = "0.2"
+libm.workspace = true
+moxcms = "0.8"
+oxipng = { version = "10.2", default-features = false, optional = true }
+png.workspace = true
+resvg = { version = "0.49", default-features = false, features = ["text", "raster-images", "svgz"], optional = true }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+weezl = "0.1"
+zip = { version = "9.1", default-features = false, features = ["deflate-flate2"] }
+
+[dev-dependencies]
+tempfile = "3"
+tiff = "0.11"
+
+[lints]
+workspace = true
